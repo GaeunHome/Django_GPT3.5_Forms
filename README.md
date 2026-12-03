@@ -28,25 +28,26 @@
 
 ## 備註
 
-`docker-compose.yml`、`requirements.txt` 尚未應用。
+`docker-compose.yml` 尚未應用（缺少 Dockerfile，PostgreSQL 設定也未接到 `settings.py`，目前使用 SQLite）。
 
 ## 專案結構
 
 ```
 Django_GPT3.5_Forms/
-├── manage.py                   # Django 管理指令
-├── demo/                       # Django 專案設定
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-├── robot/                      # GPT 對話 App
-│   ├── forms.py                # 表單定義
-│   ├── views.py                # 視圖（含 GPT API 呼叫）
-│   ├── urls.py
-│   └── migrations/
-├── templates/                  # 模板
-│   ├── index.html              # 輸入頁面
-│   └── result.html             # 結果頁面
+├── src/
+│   ├── manage.py               # Django 管理指令
+│   ├── demo/                   # Django 專案設定
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   └── wsgi.py
+│   ├── robot/                  # GPT 對話 App
+│   │   ├── forms.py            # 表單定義
+│   │   ├── views.py            # 視圖（含 GPT API 呼叫）
+│   │   ├── urls.py
+│   │   └── migrations/
+│   └── templates/              # 模板
+│       ├── index.html          # 輸入頁面
+│       └── result.html         # 結果頁面
 ├── requirements.txt
 ├── docker-compose.yml
 ├── .gitignore
@@ -55,7 +56,13 @@ Django_GPT3.5_Forms/
 
 ## 快速開始
 
+1. 在 `src/robot/views.py` 填入個人 OpenAI API KEY，並把 `ChatGPT_conversation` 裡的 system prompt 改成需要的內容。
+2. 安裝套件並啟動：
+
 ```bash
 pip install -r requirements.txt
+cd src
 python manage.py runserver
 ```
+
+3. 開啟 <http://127.0.0.1:8000/robot/>。
