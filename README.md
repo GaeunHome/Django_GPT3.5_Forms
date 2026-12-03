@@ -6,7 +6,32 @@
 
 ## 專案描述
 
-透過 Django 表單輸入內容，呼叫 OpenAI GPT-3.5 模型產生回應並輸出至頁面。
+透過 Django 表單輸入內容，呼叫 OpenAI GPT-3.5 模型產生回應並輸出至頁面。112學年度第1學期「資訊管理專題」（MI652L）的練習，用來熟悉 Django 表單處理與 OpenAI Chat Completions API 的串接方式。
+
+## 系統設計
+
+```
+使用者 ──GET /robot/──▶ robot_view ──▶ index.html（姓名、描述表單）
+使用者 ──POST /robot/─▶ robot_view
+                          │ infoForm 驗證
+                          ▼
+                   ChatGPT_conversation(descriptions)
+                          │ system prompt + 使用者描述
+                          ▼
+                   OpenAI gpt-3.5-turbo
+                          │
+                          ▼
+                   result.html（顯示姓名、描述與模型回答）
+```
+
+| 元件 | 說明 |
+|------|------|
+| `robot/forms.py` | `infoForm`：`name`（最多 20 字）與 `descriptions`（多行文字） |
+| `robot/views.py` | `robot_view` 處理表單，`ChatGPT_conversation` 組成 system／user 訊息呼叫模型 |
+| `templates/` | `index.html` 輸入頁、`result.html` 結果頁 |
+| `requirements.txt` | 固定 `openai==0.28.0`，對應程式使用的 `openai.ChatCompletion` 介面 |
+
+同一個網址同時處理 GET（顯示表單）與 POST（送出後直接以 `result.html` 回應），所以送出後網址不會改變。
 
 ## 運作流程
 
@@ -25,10 +50,6 @@
 2. 需填入個人 API KEY 與 system 的 prompt。
 3. system、user 的關係可參照 OpenAI 的 Playground。
 4. 回傳 `response.choices[0].message.content`，即 GPT-3.5 的回答。
-
-## 備註
-
-`docker-compose.yml` 尚未應用（缺少 Dockerfile，PostgreSQL 設定也未接到 `settings.py`，目前使用 SQLite）。
 
 ## 專案結構
 
