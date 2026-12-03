@@ -159,3 +159,9 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 db.sqlite3
+
+# Postgres volume (docker-compose)
+data/
+
+# macOS
+.DS_Store
