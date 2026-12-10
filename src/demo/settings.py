@@ -13,15 +13,21 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 from pathlib import Path
 import os
 
+from dotenv import load_dotenv
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# 讀取專案根目錄的 .env（已設定的環境變數優先）
+load_dotenv(BASE_DIR.parent / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-1$4((k2p!5t&1bac1c4@y!pz0lt706e0nc$s#6@lj14a5=um$4'
+# 正式環境請設定環境變數 DJANGO_SECRET_KEY，未設定時才使用下面的開發用值
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY') or 'django-insecure-1$4((k2p!5t&1bac1c4@y!pz0lt706e0nc$s#6@lj14a5=um$4'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -118,8 +124,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.1/howto/static-files/
 
 STATIC_URL = 'static/'
-
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static'),]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field

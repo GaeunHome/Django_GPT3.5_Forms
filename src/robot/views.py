@@ -3,8 +3,8 @@ from django.http import HttpResponse
 from .forms import infoForm
 import os, openai
 # Create your views here.
-# Your API KEY
-openai.api_key = 'Your API KEY'
+# API KEY 從環境變數 OPENAI_API_KEY 讀取（可寫在專案根目錄的 .env）
+openai.api_key = os.getenv('OPENAI_API_KEY')
 # GPT3.5模型
 model_id = 'gpt-3.5-turbo'
 

@@ -47,7 +47,7 @@
 ### views.py - `ChatGPT_conversation`
 
 1. 呼叫 GPT-3.5 模型。
-2. 需填入個人 API KEY 與 system 的 prompt。
+2. API KEY 從環境變數 `OPENAI_API_KEY` 讀取（可寫在專案根目錄的 `.env`），system 的 prompt 需自行填入。
 3. system、user 的關係可參照 OpenAI 的 Playground。
 4. 回傳 `response.choices[0].message.content`，即 GPT-3.5 的回答。
 
@@ -70,14 +70,14 @@ Django_GPT3.5_Forms/
 │       ├── index.html          # 輸入頁面
 │       └── result.html         # 結果頁面
 ├── requirements.txt
-├── docker-compose.yml
+├── .env.example                # 環境變數範例（複製成 .env 使用）
 ├── .gitignore
 └── README.md
 ```
 
 ## 快速開始
 
-1. 在 `src/robot/views.py` 填入個人 OpenAI API KEY，並把 `ChatGPT_conversation` 裡的 system prompt 改成需要的內容。
+1. 把 `.env.example` 複製成 `.env`，填入個人 OpenAI API KEY（`OPENAI_API_KEY`），並把 `src/robot/views.py` 中 `ChatGPT_conversation` 裡的 system prompt 改成需要的內容。
 2. 安裝套件並啟動：
 
 ```bash
@@ -87,3 +87,5 @@ python manage.py runserver
 ```
 
 3. 開啟 <http://127.0.0.1:8000/robot/>。
+
+> `settings.py` 的 `SECRET_KEY` 未設定環境變數時會使用開發用的預設值；部署到正式環境時，請在環境變數或 `.env` 設定 `DJANGO_SECRET_KEY`。

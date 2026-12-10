@@ -160,8 +160,5 @@ cython_debug/
 #.idea/
 db.sqlite3
 
-# Postgres volume (docker-compose)
-data/
-
 # macOS
 .DS_Store
